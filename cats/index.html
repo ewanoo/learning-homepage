@@ -141,16 +141,16 @@ const COATS={
 };
 const COAT_KEYS=Object.keys(COATS);
 const DEFAULTS=[
- {id:'maths',name:'Maths',cat:'Pi, ginger tabby',coat:'ginger',links:[]},
- {id:'english',name:'English',cat:'Shakespaw, grey tabby',coat:'greytabby',links:[]},
+ {id:'maths',name:'Maths',cat:'Pi, ginger tabby',coat:'ginger',links:[{label:'Dr Frost',url:'https://www.drfrost.org/'}]},
+ {id:'english',name:'English',cat:'Shakespaw, grey tabby',coat:'greytabby',links:[{label:'Bedrock',url:'https://app.bedrocklearning.org/'}]},
  {id:'history',name:'History',cat:'Cleocatra, black cat',coat:'black',links:[]},
  {id:'geography',name:'Geography',cat:'Atlas, tuxedo',coat:'tuxedo',links:[]},
- {id:'french',name:'French',cat:'Croissant, cream',coat:'cream',links:[]},
+ {id:'french',name:'French',cat:'Croissant, cream',coat:'cream',links:[{label:'Languagenut',url:'https://www.languagenut.com/'}]},
  {id:'art',name:'Art',cat:'Picatso, calico',coat:'calico',links:[]},
  {id:'latin',name:'Latin',cat:'Felix, British blue',coat:'blue',links:[]},
  {id:'rpe',name:'RPE',cat:'Zen, Siamese',coat:'siamese',links:[]},
- {id:'science',name:'Science',cat:'Newton, brown tabby',coat:'browntabby',links:[]},
- {id:'music',name:'Music',cat:'Mozart, white',coat:'white',links:[]}
+ {id:'science',name:'Science',cat:'Newton, brown tabby',coat:'browntabby',links:[{label:'Sparx Science',url:'https://science.sparx-learning.com/'}]},
+ {id:'music',name:'Music',cat:'Mozart, white',coat:'white',links:[{label:'Elemental',url:'https://elementalmusic.app/'}]}
 ];
 const FACTS=[
  'Cats spend around two-thirds of their lives asleep.',
@@ -172,8 +172,8 @@ const fixUrl=v=>{v=v.trim();return v&&!/^https?:\/\//i.test(v)?'https://'+v:v};
 const now=new Date();
 const monday=(()=>{const d=new Date(now);d.setHours(0,0,0,0);d.setDate(d.getDate()-((d.getDay()+6)%7));return d.toISOString().slice(0,10)})();
 const doneKey='done-'+monday;
-let subjects=store.get('subjects-v1',DEFAULTS),done=store.get(doneKey,{}),tasks=store.get('tasks',[]),editing=false;
-const save=()=>store.set('subjects-v1',subjects);
+let subjects=store.get('subjects-v2',DEFAULTS),done=store.get(doneKey,{}),tasks=store.get('tasks',[]),editing=false;
+const save=()=>store.set('subjects-v2',subjects);
 
 document.getElementById('date').textContent=now.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'});
 const dayNo=Math.floor((now-new Date(now.getFullYear(),0,0))/864e5);
