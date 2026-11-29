@@ -43,7 +43,8 @@ main{padding:28px 0 20px;display:flex;flex-direction:column;gap:28px}
 [hidden]{display:none!important}
 .body .add{flex:none}
 .plane .top{gap:8px}
-.startbar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.startbar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.mailbar{background:var(--earth)}
 .vlebar{background:var(--green)}
 .links{display:flex;flex-direction:column;gap:6px}
 .lk{width:100%;justify-content:flex-start}
@@ -101,10 +102,13 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding-top
 <main class="wrap">
   <div class="startbar">
     <a class="orders" href="https://teams.cloud.microsoft/" target="_blank" rel="noopener">
-      <b class="stencil">Teams</b><span>Start here: check what homework has been set</span>
+      <b class="stencil">Teams</b><span>Start here: see what's been set</span>
     </a>
     <a class="orders vlebar" href="https://stdunstanscollege.sharepoint.com/sites/sd-Home/SitePages/Class-Dashboard.aspx#/" target="_blank" rel="noopener">
       <b class="stencil">School VLE</b><span>Class dashboard for all subjects</span>
+    </a>
+    <a class="orders mailbar" href="https://outlook.office.com/mail/" target="_blank" rel="noopener">
+      <b class="stencil">Outlook</b><span>School email</span>
     </a>
   </div>
 

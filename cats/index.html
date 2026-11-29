@@ -28,10 +28,10 @@ h1{margin:0;font-weight:800;font-size:clamp(38px,6vw,60px);line-height:1;text-wr
 .fact{position:relative;background:var(--card);border:3px solid var(--edge);border-radius:22px;padding:14px 18px 14px 96px;min-height:96px}
 .fact svg{position:absolute;left:10px;top:12px;width:76px;height:70px}
 .fact b{font-size:14px;color:#C25E2E}.fact p{margin:0;font-size:17px;line-height:1.25;font-weight:500}
-.start{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.start{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .big{text-decoration:none;border-radius:20px;padding:14px 22px;display:flex;flex-direction:column;border:3px solid var(--edge);min-height:84px}
 .big b{font-size:26px;line-height:1.1}.big span{font-size:16px}
-.teams{background:#2E2B33;color:#fff}.vle{background:var(--card);color:var(--ink)}
+.teams{background:#2E2B33;color:#fff}.mail{background:var(--ginger);color:#2E2B33}.vle{background:var(--card);color:var(--ink)}
 .big:hover{transform:translateY(-2px)}
 h2{margin:0;font-size:32px;font-weight:800;line-height:1.1}
 .tip{margin:0 0 14px;font-size:16px;color:var(--soft)}
@@ -74,7 +74,7 @@ form .btn{background:#2E2B33;color:#fff;border-color:#2E2B33}
 .ledit{display:grid;grid-template-columns:minmax(0,1fr) 36px;gap:4px;padding-top:6px;border-top:2px dotted var(--dots)}
 .ledit input[data-l=url]{grid-column:1/-1}
 footer{display:flex;flex-wrap:wrap;gap:10px;align-items:center;color:var(--soft);font-size:14px}
-@media(max-width:820px){header,.hw{grid-template-columns:minmax(0,1fr)}ul{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:820px){.start{grid-template-columns:minmax(0,1fr)}header,.hw{grid-template-columns:minmax(0,1fr)}ul{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:560px){.start{grid-template-columns:minmax(0,1fr)}.crew{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.cat .subj{font-size:20px}.face{width:84px;height:76px}.face svg{width:74px;height:67px}.peek{right:24px}}
 @media(prefers-reduced-motion:reduce){.big:hover{transform:none}}
 </style>
@@ -90,8 +90,9 @@ footer{display:flex;flex-wrap:wrap;gap:10px;align-items:center;color:var(--soft)
   </header>
 
   <section class="start">
-    <a class="big teams" href="https://teams.cloud.microsoft/" target="_blank" rel="noopener"><b>Teams</b><span>Start here: check what homework has been set</span></a>
+    <a class="big teams" href="https://teams.cloud.microsoft/" target="_blank" rel="noopener"><b>Teams</b><span>Start here: see what's been set</span></a>
     <a class="big vle" href="https://stdunstanscollege.sharepoint.com/sites/sd-Home/SitePages/Class-Dashboard.aspx#/" target="_blank" rel="noopener"><b>School VLE</b><span>Class dashboard for all subjects</span></a>
+    <a class="big mail" href="https://outlook.office.com/mail/" target="_blank" rel="noopener"><b>Outlook</b><span>School email</span></a>
   </section>
 
   <section>
