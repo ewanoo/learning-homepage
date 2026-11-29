@@ -145,12 +145,11 @@ const DEFAULTS=[
  {id:'english',name:'English',links:[{label:'Bedrock',url:'https://app.bedrocklearning.org/'}]},
  {id:'spanish',name:'Spanish',links:[{label:'Languagenut',url:'https://www.languagenut.com/'}]},
  {id:'german',name:'German',links:[{label:'Languagenut',url:'https://www.languagenut.com/'}]},
- {id:'classics',name:'Classics',links:[]},
+ {id:'classics',name:'Classics',links:[{label:'Suburani',url:'https://www.suburani.com/'}]},
  {id:'music',name:'Music',links:[{label:'Elemental',url:'https://elementalmusic.app/'}]},
  {id:'geography',name:'Geography',links:[]},
  {id:'history',name:'History',links:[]},
  {id:'revision',name:'Revision',links:[{label:'Seneca',url:'https://app.senecalearning.com/'},{label:'Quizlet',url:'https://quizlet.com/'}]},
- {id:'other',name:'Other',links:[{label:'Subarani',url:''}]}
 ];
 const CAMO=['#3B4A2F','#6E5B3E','#4E5A3A','#5B4A33'];
 const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
@@ -160,8 +159,8 @@ const fixUrl=v=>{v=v.trim();return v&&!/^https?:\/\//i.test(v)?'https://'+v:v};
 const now=new Date();
 const monday=(()=>{const d=new Date(now);d.setHours(0,0,0,0);d.setDate(d.getDate()-((d.getDay()+6)%7));return d.toISOString().slice(0,10)})();
 const doneKey='mlh-sdone-'+monday;
-let subjects=store.get('mlh-subjects-v3',DEFAULTS),done=store.get(doneKey,{}),tasks=store.get('mlh-tasks',[]),editing=false;
-const save=()=>store.set('mlh-subjects-v3',subjects);
+let subjects=store.get('mlh-subjects-v4',DEFAULTS),done=store.get(doneKey,{}),tasks=store.get('mlh-tasks',[]),editing=false;
+const save=()=>store.set('mlh-subjects-v4',subjects);
 const ROUNDEL='<svg viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="14" fill="#F2C230"/><circle cx="15" cy="15" r="12" fill="#1F3A6E"/><circle cx="15" cy="15" r="8" fill="#F1EAD6"/><circle cx="15" cy="15" r="4" fill="#C1272D"/></svg>';
 document.getElementById('date').textContent=now.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'});
 
