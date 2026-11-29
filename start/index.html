@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Learning Homepage</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: friendly, clear, works for any pupil at any school
+   IDEA: the front page of a school planner, set up once by a parent or pupil
+   PICTURE: subject cards with platform buttons, weekly ticks, homework list
+   COLOUR and TYPE: white cards on a soft tinted ground, one chosen accent; Lexend (built for reading)
+   LAYOUT: title, quick links, subjects beside homework; setup panel slides in above */
+:root{color-scheme:light dark;--a:#0F766E;--a2:#CCEBE7;
+--bg:light-dark(#F4F6F8,#14171c);--ink:light-dark(#16202A,#ECEFF3);--soft:light-dark(#566270,#A9B2BD);
+--card:light-dark(#ffffff,#1d2229);--line:light-dark(#DDE2E8,#2d343d);--field:light-dark(#fff,#14171c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Lexend,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1200px;margin:0 auto;padding:clamp(20px,4vw,36px) max(4vw,16px) 40px;display:flex;flex-direction:column;gap:24px}
+header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px;border-bottom:6px solid var(--a);padding-bottom:18px}
+h1{margin:0;font-size:clamp(32px,5.5vw,52px);line-height:1.05;font-weight:700;text-wrap:balance}
+.date{margin:6px 0 0;color:var(--soft);font-size:17px}
+h2{margin:0;font-size:24px;line-height:1.2;font-weight:700}
+.tip{margin:2px 0 14px;color:var(--soft);font-size:15px}
+.btn{font:inherit;font-weight:600;font-size:15px;min-height:44px;padding:0 16px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;white-space:nowrap}
+.btn:hover{border-color:var(--a)}
+.btn.primary{background:var(--a);border-color:var(--a);color:#fff}
+.btn.ghost{border-style:dashed}
+.btn.small{min-height:36px;padding:0 10px;font-size:14px}
+.btn:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--a);outline-offset:2px}
+.quick{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.quick a{text-decoration:none;background:var(--a);color:#fff;border-radius:14px;padding:14px 18px;font-weight:700;font-size:20px;min-height:64px;display:flex;align-items:center}
+.quick a:nth-child(even){background:var(--card);color:var(--ink);border:2px solid var(--a)}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,330px);gap:28px;align-items:start}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px}
+.subj{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:8px;border-top:8px solid var(--a)}
+.subj.done{border-color:var(--a);background:light-dark(var(--a2),#1f2a2c)}
+.subj b{font-size:21px;line-height:1.15}
+.subj .go{background:var(--a);border-color:var(--a);color:#fff;width:100%}
+.subj .none{color:var(--soft);font-size:14px;margin:0}
+.subj .tick{margin-top:auto;width:100%}
+.subj.done .tick{background:var(--ink);color:var(--card);border-color:var(--ink)}
+.list{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:18px}
+form.add{display:grid;grid-template-columns:minmax(0,1fr) 84px;gap:8px;margin-top:10px}
+form.add .btn{grid-column:1/-1}
+input,select{font:inherit;font-size:16px;min-height:44px;padding:0 10px;border-radius:10px;border:2px solid var(--line);background:var(--field);color:var(--ink);width:100%}
+ul{list-style:none;padding:0;margin:12px 0 0}
+li{display:grid;grid-template-columns:40px minmax(0,1fr) 36px;gap:8px;align-items:center;border-top:1px solid var(--line);padding:6px 0}
+li .t.done{text-decoration:line-through;color:var(--soft)}
+li small{display:block;color:var(--a);font-weight:600;font-size:13px}
+.chk{width:40px;height:40px;border-radius:10px;border:2px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;font:700 18px Lexend,sans-serif}
+.chk.on{background:var(--a);border-color:var(--a);color:#fff}
+.x{width:36px;height:36px;border:0;background:transparent;color:var(--soft);cursor:pointer;font-size:22px;border-radius:8px}
+.x:hover{color:var(--ink)}
+.empty{color:var(--soft);font-size:15px;margin:10px 0 0}
+/* setup */
+.setup{background:var(--card);border:2px solid var(--a);border-radius:18px;padding:clamp(16px,3vw,28px);display:flex;flex-direction:column;gap:22px}
+.setup .head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.field{display:grid;gap:6px;max-width:460px}
+.field label,.lab{font-weight:600;font-size:15px}
+.swatches{display:flex;gap:10px;flex-wrap:wrap}
+.sw{width:44px;height:44px;border-radius:50%;border:3px solid var(--card);box-shadow:0 0 0 2px var(--line);cursor:pointer}
+.sw[aria-pressed=true]{box-shadow:0 0 0 3px var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:inherit;font-size:14px;font-weight:600;min-height:40px;padding:0 14px;border-radius:99px;border:2px solid var(--line);background:var(--field);color:var(--ink);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--a);border-color:var(--a);color:#fff}
+.erow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr) 36px;gap:6px;align-items:center}
+.ecard{border:2px solid var(--line);border-radius:14px;padding:12px;display:grid;gap:8px}
+.ecard .top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center}
+.egrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:12px}
+.share{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+.note{font-size:14px;color:var(--soft);margin:0}
+footer{display:flex;flex-wrap:wrap;gap:10px;align-items:center;color:var(--soft);font-size:14px}
+.banner{background:var(--a);color:#fff;border-radius:14px;padding:14px 18px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;justify-content:space-between}
+.banner .btn{background:#fff;color:var(--ink);border-color:#fff}
+@media(max-width:860px){.cols{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.subj b{font-size:18px}.erow{grid-template-columns:minmax(0,1fr) 36px}.erow input:nth-child(2){grid-column:1/-1;grid-row:2}.egrid{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="banner" id="importBanner" hidden>
+    <span>Someone has shared a homepage setup with you. Use it on this device?</span>
+    <span style="display:flex;gap:8px"><button class="btn" id="importYes">Use this setup</button><button class="btn" id="importNo">No thanks</button></span>
+  </div>
+
+  <header>
+    <div><h1 id="title">My Learning Homepage</h1><p class="date" id="date"></p></div>
+    <button class="btn" id="setupBtn" aria-expanded="false">Set up this page</button>
+  </header>
+
+  <section class="setup" id="setup" hidden aria-label="Set up"></section>
+
+  <nav class="quick" id="quick" aria-label="Quick links"></nav>
+
+  <div class="cols">
+    <section>
+      <h2>My subjects</h2>
+      <p class="tip">Tick a subject when this week's homework for it is done. Ticks clear every Monday.</p>
+      <div class="grid" id="grid"></div>
+      <p class="empty" id="noSubj" hidden>No subjects yet. Use "Set up this page" to add some.</p>
+    </section>
+    <aside class="list">
+      <h2>My homework</h2>
+      <form class="add" id="addForm">
+        <input id="taskIn" placeholder="e.g. Maths worksheet 4" aria-label="Homework task" autocomplete="off">
+        <select id="dueIn" aria-label="Due day"><option>Mon</option><option>Tue</option><option>Wed</option><option>Thu</option><option>Fri</option><option>Sat</option><option>Sun</option></select>
+        <button class="btn primary" type="submit">Add homework</button>
+      </form>
+      <ul id="tasks"></ul>
+      <p class="empty" id="emptyTasks">Nothing on the list yet.</p>
+    </aside>
+  </div>
+
+  <footer>
+    <button class="btn small" id="clearDone">Clear ticked homework</button>
+    <span>Everything is saved in this browser only. Nothing is sent anywhere.</span>
+  </footer>
+</div>
+
+<script>
+{
+const CATALOGUE=[
+ ['Microsoft Teams','https://teams.cloud.microsoft/'],['Outlook','https://outlook.office.com/mail/'],['Google Classroom','https://classroom.google.com/'],
+ ['Satchel One','https://www.satchelone.com/'],['Sparx Maths','https://maths.sparx-learning.com/'],['Sparx Science','https://science.sparx-learning.com/'],
+ ['Sparx Reader','https://reader.sparx-learning.com/'],['Dr Frost','https://www.drfrost.org/'],['MathsWatch','https://vle.mathswatch.co.uk/'],
+ ['MyMaths','https://www.mymaths.co.uk/'],['Times Tables Rock Stars','https://play.ttrockstars.com/'],['Seneca','https://app.senecalearning.com/'],
+ ['Quizlet','https://quizlet.com/'],['Bedrock','https://app.bedrocklearning.org/'],['Languagenut','https://www.languagenut.com/'],
+ ['Educake','https://www.educake.co.uk/'],['Kerboodle','https://www.kerboodle.com/'],['Century','https://app.century.tech/'],
+ ['Tassomai','https://app.tassomai.com/'],['Elemental','https://elementalmusic.app/'],['Suburani','https://www.suburani.com/'],
+ ['BBC Bitesize','https://www.bbc.co.uk/bitesize'],['Oak National Academy','https://www.thenational.academy/']
+];
+const SUBJECTS=['Maths','English','Science','Biology','Chemistry','Physics','French','Spanish','German','Latin','Classics','History','Geography','RE','Computing','Art','DT','Music','Drama','PE','Revision'];
+const ACCENTS={Teal:['#0F766E','#CCEBE7'],Indigo:['#3F48CC','#DCDEFA'],Orange:['#C2410C','#FBE0D2'],Plum:['#7B2D8E','#EEDAF3'],Forest:['#2D6A4F','#D5EDE0'],Charcoal:['#2F3640','#DDE1E6']};
+const DEFAULT={name:'',accent:'Teal',top:[{label:'Teams',url:'https://teams.cloud.microsoft/'},{label:'Outlook',url:'https://outlook.office.com/mail/'}],subjects:['Maths','English','Science'].map(n=>({id:idOf(n),name:n,links:[]}))};
+function idOf(n){return n.toLowerCase().replace(/[^a-z0-9]+/g,'-')+'-'+Math.random().toString(36).slice(2,6)}
+const P='lh-generic-';
+const store={get(k,d){try{const v=localStorage.getItem(P+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(P+k,JSON.stringify(v))}catch(e){}}};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const safeUrl=u=>/^https?:\/\//i.test(u||'')?u:'';
+const fixUrl=v=>{v=(v||'').trim();return v&&!/^https?:\/\//i.test(v)?'https://'+v:v};
+const now=new Date();
+const monday=(()=>{const d=new Date(now);d.setHours(0,0,0,0);d.setDate(d.getDate()-((d.getDay()+6)%7));return d.toISOString().slice(0,10)})();
+const doneKey='done-'+monday;
+let cfg=store.get('cfg',null),firstVisit=!cfg;if(!cfg)cfg=JSON.parse(JSON.stringify(DEFAULT));
+let done=store.get(doneKey,{}),tasks=store.get('tasks',[]),open=false,pendingImport=null,resetArmed=false;
+const save=()=>store.set('cfg',cfg);
+const $=id=>document.getElementById(id);
+
+// --- clean a config that came from a share link
+function clean(c){
+  if(!c||typeof c!=='object')return null;
+  const str=(v,n)=>String(v??'').slice(0,n);
+  const links=a=>(Array.isArray(a)?a:[]).slice(0,12).map(l=>({label:str(l&&l.label,60),url:safeUrl(fixUrl(str(l&&l.url,500)))}));
+  return {name:str(c.name,40),accent:ACCENTS[c.accent]?c.accent:'Teal',top:links(c.top),
+    subjects:(Array.isArray(c.subjects)?c.subjects:[]).slice(0,30).map(s=>({id:idOf(str(s&&s.name,40)||'subject'),name:str(s&&s.name,40)||'Subject',links:links(s&&s.links)}))};
+}
+function encodeCfg(c){const slim={name:c.name,accent:c.accent,top:c.top,subjects:c.subjects.map(s=>({name:s.name,links:s.links}))};return btoa(unescape(encodeURIComponent(JSON.stringify(slim)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
+function decodeCfg(s){try{s=s.replace(/-/g,'+').replace(/_/g,'/');return clean(JSON.parse(decodeURIComponent(escape(atob(s)))))}catch(e){return null}}
+
+function applyAccent(){const a=ACCENTS[cfg.accent]||ACCENTS.Teal;document.documentElement.style.setProperty('--a',a[0]);document.documentElement.style.setProperty('--a2',a[1])}
+function renderHeader(){
+  const n=cfg.name.trim();$('title').textContent=n?`${n}'s Learning Homepage`:'My Learning Homepage';document.title=$('title').textContent;
+  $('date').textContent=now.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'});
+  $('quick').innerHTML=cfg.top.filter(l=>safeUrl(l.url)).map(l=>`<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join('');
+  $('quick').hidden=!$('quick').innerHTML;
+}
+function renderGrid(){
+  $('noSubj').hidden=cfg.subjects.length>0;
+  $('grid').innerHTML=cfg.subjects.map(s=>{
+    const d=!!done[s.id],ls=s.links.filter(l=>safeUrl(l.url));
+    return `<div class="subj${d?' done':''}"><b>${esc(s.name)}</b>
+      ${ls.length?ls.map(l=>`<a class="btn go" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join(''):'<p class="none">No links yet</p>'}
+      <button class="btn tick" data-tick="${esc(s.id)}" aria-pressed="${d}">${d?'✓ Done this week':'Mark done'}</button></div>`;
+  }).join('');
+}
+const catOptions=`<option value="">Add a platform…</option>${CATALOGUE.map((c,i)=>`<option value="${i}">${esc(c[0])}</option>`).join('')}<option value="custom">Other: paste my own link</option>`;
+function linkRows(arr,key){
+  return arr.map((l,j)=>`<div class="erow"><input value="${esc(l.label)}" data-k="${key}" data-j="${j}" data-f="label" aria-label="Link name"><input value="${esc(l.url)}" data-k="${key}" data-j="${j}" data-f="url" placeholder="https://" inputmode="url" aria-label="${esc(l.label)} address"><button class="x" data-del="${key}" data-j="${j}" aria-label="Remove ${esc(l.label)}">×</button></div>`).join('');
+}
+function renderSetup(){
+  const el=$('setup');el.hidden=!open;$('setupBtn').setAttribute('aria-expanded',open);$('setupBtn').textContent=open?'Done setting up':'Set up this page';
+  if(!open)return;
+  const have=new Set(cfg.subjects.map(s=>s.name.toLowerCase()));
+  el.innerHTML=`<div class="head"><div><h2>Set up this page</h2><p class="note">Changes save as you go. Press "Done setting up" at the top when you're finished.</p></div></div>
+  <div class="field"><label for="nameIn">Whose page is it? (first name, optional)</label><input id="nameIn" value="${esc(cfg.name)}" placeholder="e.g. Sam" maxlength="40"></div>
+  <div><span class="lab">Colour</span><div class="swatches" style="margin-top:6px">${Object.entries(ACCENTS).map(([k,v])=>`<button class="sw" style="background:${v[0]}" data-accent="${k}" aria-pressed="${cfg.accent===k}" aria-label="${k}"></button>`).join('')}</div></div>
+  <div><span class="lab">Quick links at the top</span><p class="note">Things used for every subject, such as Teams, email or the school's VLE.</p>
+    <div style="display:grid;gap:6px;margin-top:8px">${linkRows(cfg.top,'top')}</div>
+    <select data-addto="top" style="max-width:320px;margin-top:8px" aria-label="Add a quick link">${catOptions}</select></div>
+  <div><span class="lab">Subjects</span><p class="note">Tap to add or remove. Add your own below.</p>
+    <div class="chips" style="margin-top:8px">${SUBJECTS.map(n=>`<button class="chip" data-chip="${esc(n)}" aria-pressed="${have.has(n.toLowerCase())}">${esc(n)}</button>`).join('')}</div>
+    <form id="ownSubj" style="display:flex;gap:8px;margin-top:10px;max-width:460px"><input id="ownSubjIn" placeholder="Another subject" aria-label="Another subject"><button class="btn" type="submit">Add</button></form></div>
+  <div><span class="lab">Platforms for each subject</span>
+    <div class="egrid" style="margin-top:8px">${cfg.subjects.map((s,i)=>`<div class="ecard"><div class="top"><input value="${esc(s.name)}" data-sname="${i}" aria-label="Subject name"><span style="display:flex;gap:4px"><button class="x" data-up="${i}" aria-label="Move ${esc(s.name)} up">↑</button><button class="x" data-sdel="${i}" aria-label="Remove ${esc(s.name)}">×</button></span></div>
+      ${linkRows(s.links,'s'+i)}<select data-addto="s${i}" aria-label="Add a platform to ${esc(s.name)}">${catOptions}</select></div>`).join('')}</div></div>
+  <div><span class="lab">Share this setup</span><p class="note">Makes a link that opens this page with the same name, colour, subjects and links. Ticks and homework are not included.</p>
+    <div class="share" style="margin-top:8px"><input id="shareOut" readonly aria-label="Setup link" value="${esc(location.origin+location.pathname+'?setup='+encodeCfg(cfg))}"><button class="btn primary" id="copyShare">Copy link</button></div></div>
+  <div><button class="btn small" id="resetAll">${resetArmed?'Press again to clear everything':'Start again from scratch'}</button></div>`;
+}
+const days=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+function renderTasks(){
+  const sorted=[...tasks].sort((a,b)=>(a.done-b.done)||days.indexOf(a.due)-days.indexOf(b.due));
+  $('tasks').innerHTML=sorted.map(t=>`<li><button class="chk${t.done?' on':''}" data-tdone="${t.id}" aria-label="${t.done?'Mark not done':'Mark done'}">${t.done?'✓':''}</button><span class="t${t.done?' done':''}">${esc(t.text)}<small>Due ${esc(t.due)}</small></span><button class="x" data-tdel="${t.id}" aria-label="Remove homework">×</button></li>`).join('');
+  $('emptyTasks').hidden=tasks.length>0;
+}
+function renderAll(){applyAccent();renderHeader();renderGrid();renderSetup()}
+const listOf=k=>k==='top'?cfg.top:cfg.subjects[+k.slice(1)].links;
+function refocus(sel){const f=document.querySelector(sel);if(f)f.focus()}
+
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;const ds=b.dataset;
+  if(b.id!=='resetAll')resetArmed=false;
+  if(ds.tick){done[ds.tick]=!done[ds.tick];store.set(doneKey,done);renderGrid()}
+  else if(b.id==='setupBtn'){open=!open;renderSetup();if(open)refocus('#nameIn')}
+  else if(ds.accent){cfg.accent=ds.accent;save();renderAll();refocus(`[data-accent="${ds.accent}"]`)}
+  else if(ds.chip){const n=ds.chip,i=cfg.subjects.findIndex(s=>s.name.toLowerCase()===n.toLowerCase());if(i>=0)cfg.subjects.splice(i,1);else cfg.subjects.push({id:idOf(n),name:n,links:[]});save();renderAll();refocus(`[data-chip="${n}"]`)}
+  else if(ds.del){listOf(ds.del).splice(+ds.j,1);save();renderAll()}
+  else if(ds.sdel){cfg.subjects.splice(+ds.sdel,1);save();renderAll()}
+  else if(ds.up){const i=+ds.up;if(i>0){[cfg.subjects[i-1],cfg.subjects[i]]=[cfg.subjects[i],cfg.subjects[i-1]];save();renderAll()}}
+  else if(b.id==='copyShare'){const o=$('shareOut');o.select();const ok=()=>{b.textContent='Copied';setTimeout(()=>b.textContent='Copy link',1500)};try{navigator.clipboard.writeText(o.value).then(ok,()=>{document.execCommand('copy');ok()})}catch(err){document.execCommand('copy');ok()}}
+  else if(b.id==='resetAll'){if(resetArmed){cfg=JSON.parse(JSON.stringify(DEFAULT));done={};tasks=[];save();store.set(doneKey,done);store.set('tasks',tasks);resetArmed=false;renderAll();renderTasks()}else{resetArmed=true;renderSetup();refocus('#resetAll')}}
+  else if(ds.tdone){const t=tasks.find(x=>x.id==ds.tdone);if(t){t.done=!t.done;store.set('tasks',tasks);renderTasks()}}
+  else if(ds.tdel){tasks=tasks.filter(x=>x.id!=ds.tdel);store.set('tasks',tasks);renderTasks()}
+  else if(b.id==='clearDone'){tasks=tasks.filter(x=>!x.done);store.set('tasks',tasks);renderTasks()}
+  else if(b.id==='importYes'){cfg=pendingImport;save();pendingImport=null;$('importBanner').hidden=true;renderAll()}
+  else if(b.id==='importNo'){pendingImport=null;$('importBanner').hidden=true}
+});
+document.addEventListener('change',e=>{
+  const t=e.target,ds=t.dataset||{};
+  if(t.id==='nameIn'){cfg.name=t.value.trim().slice(0,40);save();renderHeader()}
+  else if(ds.k){const l=listOf(ds.k)[+ds.j];if(!l)return;l[ds.f]=ds.f==='url'?fixUrl(t.value):t.value.trim();if(ds.f==='url')t.value=l.url;save();renderHeader();renderGrid();const so=$('shareOut');if(so)so.value=location.origin+location.pathname+'?setup='+encodeCfg(cfg)}
+  else if(ds.sname!==undefined){cfg.subjects[+ds.sname].name=t.value.trim()||'Subject';save();renderGrid()}
+  else if(ds.addto){const k=ds.addto,v=t.value;if(!v)return;const list=listOf(k);
+    if(v==='custom'){list.push({label:'New link',url:''});save();renderAll();refocus(`[data-k="${k}"][data-j="${list.length-1}"][data-f="label"]`)}
+    else{const c=CATALOGUE[+v];list.push({label:c[0],url:c[1]});save();renderAll();refocus(`[data-addto="${k}"]`)}}
+});
+document.addEventListener('submit',e=>{
+  if(e.target.id==='ownSubj'){e.preventDefault();const n=$('ownSubjIn').value.trim().slice(0,40);if(!n)return;cfg.subjects.push({id:idOf(n),name:n,links:[]});save();renderAll();refocus('#ownSubjIn')}
+  else if(e.target.id==='addForm'){e.preventDefault();const inp=$('taskIn'),text=inp.value.trim();if(!text)return;tasks.push({id:Date.now(),text,due:$('dueIn').value,done:false});store.set('tasks',tasks);inp.value='';renderTasks();inp.focus()}
+});
+
+// shared setup link?
+const q=new URLSearchParams(location.search).get('setup');
+if(q){const c=decodeCfg(q);history.replaceState(null,'',location.pathname);if(c){if(firstVisit){cfg=c;save();firstVisit=false}else{pendingImport=c;$('importBanner').hidden=false}}}
+if(firstVisit)open=true;
+$('dueIn').value=days[(now.getDay()+6)%7];
+renderAll();renderTasks();
+}
+</script>
+</body>
+</html>
